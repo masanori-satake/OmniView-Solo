@@ -1,0 +1,15 @@
+# Changelog
+
+## [1.4.9] - 2026-12-08
+
+### English
+
+- Added this changelog to record changes from this version onward.
+- Deleting a camera slot now asks for confirmation in an in-page dialog (side panel and tab view) instead of deleting immediately. The cancel button is focused first, and Escape or clicking the backdrop cancels.
+- Audited the codebase for native `confirm()` / `alert()` calls and confirmed none remain.
+
+### 日本語
+
+- 本バージョン以降の変更を記録するため、この変更履歴を新設しました。
+- カメラスロットの削除時に、即時削除ではなく自前の確認ダイアログ（サイドパネル／タブ表示の両方）を表示するようになりました。キャンセル側に初期フォーカスし、Escape キーや背景クリックでもキャンセルできます。
+- ブラウザ標準の `confirm()` / `alert()` の残存を棚卸しし、残っていないことを確認しました。
