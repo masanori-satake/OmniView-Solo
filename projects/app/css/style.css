@@ -1,4 +1,10 @@
 /* style.css */
+/* 縦スクロールバーの出現でレイアウトがずれ、横スクロールが生じないよう
+   スクロールバーの場所を常に確保する（MuseBell-Duo 型） */
+html {
+    scrollbar-gutter: stable;
+}
+
 #app {
     display: flex;
     flex-direction: column;
@@ -164,6 +170,7 @@
 .tab-content {
     padding: 16px;
     overflow-y: auto;
+    scrollbar-gutter: stable;
     flex-grow: 1;
 }
 
