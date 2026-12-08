@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.12] - 2026-12-09
+
+### English
+
+- Reconciled the store-listing source of truth under `store-listing/` with the live store text and recorded the result in its notes: the short-description differences are the intended series standardisation, while the detailed description is transcribed from the README and differs from the live text (for example, the live text's auto-restore and low-load points are not in the source of truth), so it is not submission-ready as-is. Also fixed Chrome-specific installation guidance left in the Edge listing. No behaviour change, and no store submission for this version.
+
+### 日本語
+
+- ストア掲載文の正本（`store-listing/`）をストア側の現行文と照合し、結果を注記に反映しました。短い説明の差異は意図したシリーズ標準化によるもので、詳細説明は README からの転記であり、ストア現行文にある自動復元・省負荷の訴求が正本に無いなど現行文とは異なるため、そのまま提出できる文ではない旨を明記しました。あわせて Edge 版に残っていた Chrome 向けインストール案内を Edge 向けに修正しました。動作の変更はなく、この版はストアへ提出しません。
+
 ## [1.4.11] - 2026-12-08
 
 ### English
