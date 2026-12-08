@@ -4,7 +4,7 @@
 
 # OmniView-Solo - Whiteboard Perspective Corrector & Enhancer
 
-[![version](https://img.shields.io/badge/version-1.4.9-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.4.10-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jnkmbcicplfobgllfljekhlaofkdooam?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/omniview-solo/jnkmbcicplfobgllfljekhlaofkdooam)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25%20Local-brightgreen)](#-privacy--security)
@@ -96,3 +96,5 @@ This software is provided "as is" without warranty of any kind. The developer as
 ### 免責事項
 
 本ソフトウェアは無保証であり、利用により生じたいかなる損害についても開発者は責任を負いません。自己責任でご利用ください。
+
+ストア掲載文の正本: [store-listing/](store-listing/)
