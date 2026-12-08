@@ -33,6 +33,7 @@ class App {
     this.cameraInfoCache = new Map();
     this.logs = [];
     this.bandwidthDialogDismissed = false;
+    this.deleteSlotConfirmResolve = null;
     this.tileMode = 'normal';
     this.modalStack = [];
     this.modalInertStates = new Map();
@@ -280,6 +281,11 @@ class App {
     if (dialog.id === 'bandwidth-dialog') {
       this.bandwidthDialogDismissed = true;
     }
+    if (dialog.id === 'delete-slot-dialog' && this.deleteSlotConfirmResolve) {
+      const resolve = this.deleteSlotConfirmResolve;
+      this.deleteSlotConfirmResolve = null;
+      resolve(false);
+    }
 
     const stateIndex = this.modalStack.findIndex(state => state.dialog === dialog);
     if (stateIndex === -1) return;
@@ -309,7 +315,8 @@ class App {
         const openDialog = this.modalStack.at(-1)?.dialog || [
           document.getElementById('settings-panel'),
           document.getElementById('camera-dialog'),
-          document.getElementById('bandwidth-dialog')
+          document.getElementById('bandwidth-dialog'),
+          document.getElementById('delete-slot-dialog')
         ].find(dialog => dialog && !dialog.classList.contains('hidden'));
 
         if (openDialog) {
@@ -1552,6 +1559,48 @@ class App {
 
         await this.updateCyclingAndActivationState();
     };
+  }
+
+  /**
+   * カメラスロット削除の確認ダイアログを表示する。
+   * 誤操作防止のため、キャンセル側のボタンに初期フォーカスする。
+   * Escapeキーや背景クリックで閉じた場合はキャンセルとして扱う。
+   *
+   * @param {string} label 削除対象スロットの表示名。
+   * @returns {Promise<boolean>} 削除が確定されたかどうか。
+   */
+  showDeleteSlotConfirmDialog(label) {
+    const dialog = document.getElementById('delete-slot-dialog');
+    const overlay = document.getElementById('delete-slot-dialog-overlay');
+    const body = document.getElementById('delete-slot-dialog-body');
+    const cancelBtn = document.getElementById('delete-slot-dialog-cancel-btn');
+    const deleteBtn = document.getElementById('delete-slot-dialog-delete-btn');
+
+    if (!dialog || !overlay || !body || !cancelBtn || !deleteBtn) {
+      return Promise.resolve(false);
+    }
+    // 既に表示中の場合は二重に開かない。
+    if (this.deleteSlotConfirmResolve) {
+      return Promise.resolve(false);
+    }
+
+    body.textContent = chrome.i18n.getMessage('deleteSlotDialogBody', [label]);
+
+    return new Promise((resolve) => {
+      const finish = (result) => {
+        this.deleteSlotConfirmResolve = null;
+        overlay.onclick = null;
+        cancelBtn.onclick = null;
+        deleteBtn.onclick = null;
+        this.closeModal(dialog);
+        resolve(result);
+      };
+      this.deleteSlotConfirmResolve = resolve;
+      overlay.onclick = () => finish(false);
+      cancelBtn.onclick = () => finish(false);
+      deleteBtn.onclick = () => finish(true);
+      this.openModal(dialog);
+    });
   }
 
   updateCameraInfoTab() {
@@ -2819,6 +2868,11 @@ class App {
         e.stopPropagation();
         const slot = this.slots.get(deviceId);
         if (slot) {
+            const label = slot.element.querySelector('.label-input')?.value || deviceId.slice(0, 8);
+            const confirmed = await this.showDeleteSlotConfirmDialog(label);
+            if (!confirmed || this.slots.get(deviceId) !== slot) {
+                return;
+            }
             this.addLog(chrome.i18n.getMessage('logDeletingSlot', [deviceId.slice(0, 8)]));
             const index = this.slotOrder.indexOf(deviceId);
             const wasActive = index === this.activeSlotIndex;

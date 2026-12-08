@@ -330,7 +330,7 @@
                 <div class="tab-content hidden" id="tab-about" role="tabpanel">
                     <div class="about-info">
                         <p><strong>OmniView-Solo</strong></p>
-                        <p data-i18n="aboutVersion">Version: 1.4.8</p>
+                        <p data-i18n="aboutVersion">Version: 1.4.9</p>
                         <p data-i18n="aboutDesc">リモート授業やハイブリッド会議のUXを向上させるローカル完結型ツール</p>
                         <hr>
                         <p><strong data-i18n="aboutDataTitle">データの保存場所とリスク</strong></p>
@@ -382,6 +382,22 @@
                 <div class="dialog-actions">
                     <button id="bandwidth-dialog-no-btn" class="m3-button" data-i18n="bandwidthDialogNo">いいえ</button>
                     <button id="bandwidth-dialog-yes-btn" class="m3-button-filled" data-i18n="bandwidthDialogYes">はい</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="delete-slot-dialog" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="delete-slot-dialog-title" aria-describedby="delete-slot-dialog-body">
+            <div id="delete-slot-dialog-overlay"></div>
+            <div class="dialog-content m3-surface">
+                <div class="dialog-header">
+                    <h2 class="m3-title" id="delete-slot-dialog-title" data-i18n="deleteSlotDialogHeader">カメラスロットの削除</h2>
+                </div>
+                <div class="dialog-body">
+                    <p id="delete-slot-dialog-body"></p>
+                </div>
+                <div class="dialog-actions">
+                    <button id="delete-slot-dialog-cancel-btn" class="m3-button" data-i18n="dialogCancel">キャンセル</button>
+                    <button id="delete-slot-dialog-delete-btn" class="m3-button-filled" data-i18n="deleteBtnOverlay">削除</button>
                 </div>
             </div>
         </div>

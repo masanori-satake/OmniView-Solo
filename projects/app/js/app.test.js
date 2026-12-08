@@ -105,6 +105,12 @@ describe('app.js - SidePanel ViewModeSwitch integration', () => {
           <button id="bandwidth-dialog-no-btn"></button>
           <button id="bandwidth-dialog-yes-btn"></button>
         </div>
+        <div id="delete-slot-dialog" class="hidden">
+          <div id="delete-slot-dialog-overlay"></div>
+          <p id="delete-slot-dialog-body"></p>
+          <button id="delete-slot-dialog-cancel-btn"></button>
+          <button id="delete-slot-dialog-delete-btn"></button>
+        </div>
         <input type="number" id="interval-input" value="5">
         <button id="interval-up" data-i18n-title="incrementInterval"></button>
         <button id="interval-down" data-i18n-title="decrementInterval"></button>
@@ -481,6 +487,35 @@ describe('app.js - SidePanel ViewModeSwitch integration', () => {
         expect(dialog.classList.contains('hidden')).toBe(true);
         expect(app.bandwidthDialogDismissed).toBe(true);
         expect(document.activeElement).toBe(trigger);
+      });
+
+      test('スロット削除確認ダイアログはキャンセル初期フォーカスで、確定・キャンセル・Escapeを正しく返す', async () => {
+        const { app, appReady } = await import('./app.js');
+        await appReady;
+
+        const dialog = document.getElementById('delete-slot-dialog');
+        const cancelBtn = document.getElementById('delete-slot-dialog-cancel-btn');
+        const deleteBtn = document.getElementById('delete-slot-dialog-delete-btn');
+
+        // キャンセル
+        let result = app.showDeleteSlotConfirmDialog('Camera A');
+        expect(dialog.classList.contains('hidden')).toBe(false);
+        expect(document.activeElement).toBe(cancelBtn);
+        cancelBtn.click();
+        await expect(result).resolves.toBe(false);
+        expect(dialog.classList.contains('hidden')).toBe(true);
+
+        // 確定
+        result = app.showDeleteSlotConfirmDialog('Camera A');
+        deleteBtn.click();
+        await expect(result).resolves.toBe(true);
+        expect(dialog.classList.contains('hidden')).toBe(true);
+
+        // Escape はキャンセル扱い
+        result = app.showDeleteSlotConfirmDialog('Camera A');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await expect(result).resolves.toBe(false);
+        expect(dialog.classList.contains('hidden')).toBe(true);
       });
 
       test('createCameraSlot は生成されたカメラスロット内の全アイコンボタンに aria-label を設定する', async () => {
