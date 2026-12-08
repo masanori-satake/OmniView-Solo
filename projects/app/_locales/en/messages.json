@@ -9,7 +9,7 @@
     "message": "Open OmniView-Solo"
   },
   "extensionDescription": {
-    "message": "Fix angled whiteboard & document camera images to front-facing. Auto-removes people crossing the board. 1-click copy - all local."
+    "message": "Fix angled whiteboard & document camera images to front-facing. Auto-removes people crossing the board. 1-click copy. Fully local."
   },
   "addCameraNavBtn": {
     "message": "Add Camera"
