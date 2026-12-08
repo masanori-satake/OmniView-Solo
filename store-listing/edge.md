@@ -1,6 +1,9 @@
 # OmniView-Solo ストア掲載文正本（Microsoft Edge Add-ons）
 
-> READMEと `_locales` から起こしたもので、ストア側の現行文と未照合です。照合は提出時に行います。
+> READMEと `_locales` から起こしたもので、2026-12-09 にストア側の現行文と照合済みです。
+> 短い説明の差異は意図したシリーズ標準化によるもので、この正本が正です。
+> 詳細説明は README からの転記で、ストア現行文にある自動復元・省負荷の訴求が正本には無いなど、ストア現行文とは異なります。詳細説明はそのまま提出できる文ではないため、提出時はストア現行文を基に差分を確認してから反映してください。
+> Edge 版では、README 転記に残っていた Chrome 向けのインストール案内を Edge 向けに修正済みです。
 
 ## 基本情報
 
@@ -35,7 +38,7 @@ Fix angled whiteboard & document camera images to front-facing. Auto-removes peo
 # OmniView-Solo - Whiteboard Perspective Corrector & Enhancer
 
 
-An essential **chrome-extension** for remote classes, online lectures, and hybrid meetings. OmniView-Solo works as a powerful **whiteboard-enhancer** that performs real-time **perspective-transform** and **image-correction** on angled camera feeds, transforming distorted whiteboards, notebooks, and teaching materials into crisp, front-facing rectangular images ready for instant 1-click sharing.
+An essential **browser extension** for remote classes, online lectures, and hybrid meetings. OmniView-Solo works as a powerful **whiteboard-enhancer** that performs real-time **perspective-transform** and **image-correction** on angled camera feeds, transforming distorted whiteboards, notebooks, and teaching materials into crisp, front-facing rectangular images ready for instant 1-click sharing.
 
 ---
 
@@ -59,14 +62,14 @@ An essential **chrome-extension** for remote classes, online lectures, and hybri
 
 ## 💻 Installation
 
-### Install from Chrome Web Store (Recommended)
+### Install from Microsoft Edge Add-ons (Recommended)
 
-Get it directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/omniview-solo/jnkmbcicplfobgllfljekhlaofkdooam).
+Get it directly from Microsoft Edge Add-ons.
 
 ### Install from Source Code
 
 1. Download the latest `OmniView-Solo-vX.X.X.zip` from the Releases page.
-2. Open `chrome://extensions` in your browser and enable **Developer mode**.
+2. Open `edge://extensions` in Microsoft Edge and enable **Developer mode**.
 3. Click **Load unpacked** and select the unzipped directory.
 
 ---
@@ -91,7 +94,7 @@ This software is provided "as is" without warranty of any kind. The developer as
 
 ### 概要
 
-『OmniView-Solo - オンライン会議・授業用 ホワイトボード画像補正』は、リモート授業やオンライン講義、ハイブリッド会議の学習・作業効率を向上させるChrome拡張機能（サイドパネル表示 / タブ全体表示対応）です。斜めから撮影されたホワイトボード、教科書、ノート、スケッチブックなどの歪みをリアルタイムで正面画像へ自動・手動で正しく補正します。
+『OmniView-Solo - オンライン会議・授業用 ホワイトボード画像補正』は、リモート授業やオンライン講義、ハイブリッド会議の学習・作業効率を向上させるMicrosoft Edge 拡張機能（サイドパネル表示 / タブ全体表示対応）です。斜めから撮影されたホワイトボード、教科書、ノート、スケッチブックなどの歪みをリアルタイムで正面画像へ自動・手動で正しく補正します。
 
 ### 主な特徴
 
@@ -103,12 +106,12 @@ This software is provided "as is" without warranty of any kind. The developer as
 
 ### インストール方法
 
-#### Chrome ウェブストアからインストール（推奨）
-[Chrome ウェブストア](https://chromewebstore.google.com/detail/omniview-solo/jnkmbcicplfobgllfljekhlaofkdooam) から入手してください。
+#### Microsoft Edge アドオンからインストール（推奨）
+Microsoft Edge アドオンから入手してください。
 
 #### ソースコードからのインストール
 1. リリースページから最新の `OmniView-Solo-vX.X.X.zip` をダウンロードします。
-2. `chrome://extensions` を開き、デベロッパーモードをオンにします。
+2. `edge://extensions` を開き、デベロッパーモードをオンにします。
 3. 「パッケージ化されていない拡張機能を読み込む」を選択し、解凍したフォルダを指定します。
 
 ### 使い方
@@ -132,6 +135,6 @@ This software is provided "as is" without warranty of any kind. The developer as
 
 ## 提出時チェック
 
-- ストア側現行文との照合
+- ストア側現行文との照合（2026-12-09 照合済み。提出時は詳細説明の差分を再確認）
 - 短い説明と `_locales` の一致
 - 申告内容と manifest 権限の一致
