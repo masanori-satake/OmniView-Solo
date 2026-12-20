@@ -1,10 +1,10 @@
-﻿# プロジェクト構成
+# プロジェクト構成
 
 ## 現状
 
 リポジトリはアクティブ開発段階。Chrome 拡張機能のソースは `projects/app/` に存在する。
 
-```
+```text
 OmniView-Solo/
 ├── projects/
 │   ├── app/                   # Chrome 拡張機能ソース（実際の成果物）
@@ -25,7 +25,7 @@ OmniView-Solo/
 
 ## 拡張機能ソース構成（`projects/app/`）
 
-```
+```text
 projects/app/
 ├── manifest.json              # MV3 マニフェスト（Chrome 用）
 ├── app.html                   # サイドパネルのエントリーポイント
