@@ -1,20 +1,18 @@
-# Privacy Policy - OmniView-Solo
+# Privacy Policy / プライバシーポリシー - OmniView-Solo
 
-OmniView-Solo is designed with user privacy as the top priority.
+Last updated: 2026-12-20 / 最終更新日：2026-12-20
 
-## 1. Data Collection and Use
-OmniView-Solo does not collect, store, or transmit any personal information or usage data to external servers. All operations are performed locally on your device.
+The canonical privacy policy is published at
+<https://masanori-satake.github.io/OmniView-Solo/privacy.html>
+(source: `projects/web/privacy.html`).
 
-## 2. Camera Access
-This extension requires camera access to capture and process whiteboard images.
-- **Local Processing**: All captured video frames are processed entirely within the browser's memory.
-- **No Transmission**: No video or image data is ever uploaded to any server.
+正本のプライバシーポリシーは
+<https://masanori-satake.github.io/OmniView-Solo/privacy.html>
+に公開しています（原稿：`projects/web/privacy.html`）。
 
-## 3. Local Storage
-Settings such as camera roles and custom labels are stored locally in your browser using `chrome.storage.local`. This data is used only to improve your user experience and is not accessible by the developer or any third parties.
-
-## 4. Disclosure to Third Parties
-Since no data is collected, we do not provide, sell, or share any information with third parties.
-
-## 5. Contact
-If you have any questions about this Privacy Policy, please contact the developer through the GitHub repository.
+Summary / 概要: OmniView-Solo is 100% Local. Camera video is processed
+only in browser memory and is never transmitted; settings are stored in
+`chrome.storage.local`. The developer does not collect user data.
+OmniView-Solo は完全ローカル（100% Local）です。カメラ映像はブラウザの
+メモリ内でのみ処理され、送信されることはありません。設定は
+`chrome.storage.local` に保存されます。開発者はユーザーデータを収集しません。
