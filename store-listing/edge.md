@@ -35,8 +35,8 @@ Fix angled whiteboard & document camera images to front-facing. Auto-removes peo
   <img src="projects/app/assets/icon128.png" width="128" height="128" alt="OmniView-Solo Logo">
 </p>
 
+<!-- markdownlint-disable-next-line MD025 -->
 # OmniView-Solo - Whiteboard Perspective Corrector & Enhancer
-
 
 An essential **browser extension** for remote classes, online lectures, and hybrid meetings. OmniView-Solo works as a powerful **whiteboard-enhancer** that performs real-time **perspective-transform** and **image-correction** on angled camera feeds, transforming distorted whiteboards, notebooks, and teaching materials into crisp, front-facing rectangular images ready for instant 1-click sharing.
 

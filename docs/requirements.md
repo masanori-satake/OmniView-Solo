@@ -1,10 +1,10 @@
 # 要件定義書：OmniView-Solo (Chrome Extension)
 
-1. プロジェクト概要
+## 1. プロジェクト概要
 本プロジェクトは、リモート授業（生徒と先生、講師の混在）やハイブリッド会議において、心理的距離を縮め、かつ教材（ノート、テキストなど）やホワイトボードのUXを非常に向上させるためのChrome拡張機能（サイドパネル専用）である。
 **外部のサーバーやクラウドAPIを一切利用せず、セキュリティが厳格な校内・社内環境でもスタンドアロンで動作する**完全ローカル完結（Vanilla JS / 軽量画像処理）を徹底する。
 
-2. システム要件・制約事項
+## 2. システム要件・制約事項
 - **実行環境**: Chrome拡張機能（Manifest V3 / サイドパネル UI）
 - **依存関係**: 外部依存（CDN等）は一切禁止。必要なライブラリ（OpenCV.js等）がある場合はすべてパッケージ内に同梱すること。
 - **パフォーマンス制約**: Teams等のビデオ会議と同時にノートPC上で実行されるため、高負荷なリアルタイム処理（30fpsでの常時画像演算）やAI（機械学習）モデルの実行は禁止する。処理を数秒に1回に間引く、解像度を落として計算する等の超軽量・低負荷設計を必須とする。
@@ -12,7 +12,7 @@
   - **Google Material Design 3 (M3)** への完全準拠。
   - `QuickLog-Solo` や `Replace-Solo` をはじめとする、他の自作 `-Solo` シリーズ（ローカル完結型Chrome拡張機能群）と**統一感のあるUI/UXデザイン、カラーパレット、CSSコンポーネント設計**を踏襲すること（Vanilla JS / CSS変数を用いた独自実装）。
 
-3. 機能要件 (Functional Requirements)
+## 3. 機能要件 (Functional Requirements)
 
 - カメラ識別・自動設定復元機能: 同じハードウェア構成で繰り返し利用することを想定し、カメラの固有識別子を用いた自動復元機能を備える。
   - デバイスの識別と永続化: navigator.mediaDevices.enumerateDevices() で取得できる deviceId をキーとして、設定情報（モード、カスタムラベル）を chrome.storage.local に保存する。
@@ -36,7 +36,7 @@
     - ホワイトボード用カメラのコンテナ内に M3スタイルの 「Filled Button（またはExtended FAB）」仕様のキャプチャ（コピー）ボタン を常時表示する。
     - ボタン押下時、歪み補正およびコントラスト加工が適用された最新の静止画フレームを Clipboard API を用いて、PNG形式等でクリップボードに直接コピーする。
 
-4. UIコンポーネント・意匠要件（M3 準拠 & -Solo シリーズ統一）
+## 4. UIコンポーネント・意匠要件（M3 準拠 & -Solo シリーズ統一）
 
 他の -Solo プロジェクトとの調和、および Material 3 のルック＆フィールを実現するため、以下の共通コンポーネント仕様を適用する。
 
@@ -49,7 +49,7 @@
 - フィードバック（Toasts / Snackbars）:
   - キャプチャボタンが押下され、クリップボードへのコピーが成功した際は、サイドパネル下部に一時的に表示される M3スタイルのスナックバー（Snackbar） で「クリップボードにコピーしました」と通知する。
 
-5. 技術スタック・実装方針（AIエージェントへの指示）
+## 5. 技術スタック・実装方針（AIエージェントへの指示）
 
 - プロジェクト名: OmniView-Solo
 - 言語: HTML5, CSS3, Vanilla JavaScript (ES6+)
@@ -59,6 +59,7 @@
   - MediaDevices API (getUserMedia) / Canvas API (画像演算・コピー用)
   - Clipboard API (navigator.clipboard.write)
 - データ構造の例 (chrome.storage.local):
+
 ```json
 {
   "camera_settings": {
@@ -75,11 +76,11 @@
 }
 ```
 
-6. 参照プロジェクト
+## 6. 参照プロジェクト
 
-- `QuickLog-Solo`: https://github.com/masanori-satake/QuickLog-Solo
-- `Replace-Solo`: https://github.com/masanori-satake/Replace-Solo
-- `Issues-Solo`: https://github.com/masanori-satake/Issues-Solo
-- `ServiceRoute-Solo`: https://github.com/masanori-satake/ServiceRoute-Solo
-- `TabMagnet-Solo`: https://github.com/masanori-satake/TabMagnet-Solo
-- `ActionsBoard-Solo`: https://github.com/masanori-satake/ActionsBoard-Solo
+- `QuickLog-Solo`: <https://github.com/masanori-satake/QuickLog-Solo>
+- `Replace-Solo`: <https://github.com/masanori-satake/Replace-Solo>
+- `Issues-Solo`: <https://github.com/masanori-satake/Issues-Solo>
+- `ServiceRoute-Solo`: <https://github.com/masanori-satake/ServiceRoute-Solo>
+- `TabMagnet-Solo`: <https://github.com/masanori-satake/TabMagnet-Solo>
+- `ActionsBoard-Solo`: <https://github.com/masanori-satake/ActionsBoard-Solo>

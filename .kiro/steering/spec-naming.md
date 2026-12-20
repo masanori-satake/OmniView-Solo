@@ -1,4 +1,4 @@
-﻿# Spec ディレクトリ命名規則
+# Spec ディレクトリ命名規則
 
 ## 概要
 
@@ -6,7 +6,7 @@ Spec の作成・実施順序を明確にするため、すべての Spec ディ
 
 ## 命名フォーマット
 
-```
+```text
 .kiro/specs/{NNNN}_{feature-name}/
 ```
 
@@ -16,7 +16,7 @@ Spec の作成・実施順序を明確にするため、すべての Spec ディ
 
 ## 例
 
-```
+```text
 .kiro/specs/
 ├── 0001_camera-setup/
 │   ├── requirements.md
