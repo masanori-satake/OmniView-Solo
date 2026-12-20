@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.13] - 2026-12-20
+
+### English
+
+- Updated the development dependency vite from 7.3.7 to 7.3.8 to address the critical vulnerability GHSA-p4f5-76q4-ffq7 (remote code execution via a network-exposed development server) that made the scheduled security scan fail. vite is a devDependency and is not included in the shipped extension, so there is no behaviour change. This version will be submitted to the stores together with the next release.
+
+### 日本語
+
+- 定期セキュリティスキャンを失敗させていた Critical 脆弱性 GHSA-p4f5-76q4-ffq7（ネットワーク公開された開発サーバーでのリモートコード実行）に対応するため、開発用依存 vite を 7.3.7 から 7.3.8 へ更新しました。vite は devDependencies で配布物には含まれないため、動作の変更はありません。この版のストア提出は次回リリースに同梱します。
+
 ## [1.4.12] - 2026-12-09
 
 ### English
