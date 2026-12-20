@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.14] - 2026-12-20
+
+### English
+
+- Disabled the markdownlint MD041 rule (first line must be a top-level heading) in `.markdownlint.json`. The README intentionally starts with a centred icon, so pre-commit.ci failed whenever a pull request touched the README. This is a tooling-only change with no behaviour change; this version will be submitted to the stores together with the next release.
+
+### 日本語
+
+- `.markdownlint.json` で markdownlint の MD041（先頭行は見出しでなければならない）を無効化しました。README は意図的に中央寄せアイコンから始まるため、README に触れる PR で pre-commit.ci が失敗していました。開発ツール設定のみの変更で動作の変更はなく、この版のストア提出は次回リリースに同梱します。
+
 ## [1.4.13] - 2026-12-20
 
 ### English
